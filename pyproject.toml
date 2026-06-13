@@ -1,0 +1,16 @@
+[project]
+name = "killing-timeout-process-pool-async-executor-for-python"
+version = "0.0.0"
+description = "Async process executor that kills timed-out worker processes."
+requires-python = ">=3.13"
+dependencies = [
+    "aio-sync>=0.2.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/killing_timeout_process_pool_async_executor_for_python"]
+
