@@ -1,0 +1,25 @@
+design
+
+- extracted core
+  - async API for blocking CPU or parser work
+  - bounded process concurrency
+  - per-call timeout
+  - child-process kill on timeout
+  - fresh-thread fallback for REPL-style use
+  - process-per-call execution with semaphore-bound concurrency
+- excluded DW1 glue
+  - extraction preload list
+  - project logging and panic helpers
+  - CPython-private process-pool subclass
+  - warm worker reuse
+  - idle worker shrinking
+  - forkserver preload list
+- control flow
+  - `run` acquires a concurrency slot
+  - child process sends either result or exception data through a pipe
+  - parent waits in a thread so the event loop stays responsive
+  - timeout kills the child and raises `TimeoutError`
+- assumptions
+  - process functions and results are picklable
+  - callers use top-level functions for `spawn`
+  - thread fallback can time out waiting but cannot kill the underlying thread
